@@ -1,0 +1,28 @@
+# SentinelX Custom Suricata IDS Rules (SID range: 1000001 - 1000999)
+# Intended for authorized defensive monitoring and controlled laboratory testing only.
+
+# 1. Port Scanning Indicators
+alert tcp any any -> $HOME_NET any (msg:"SentinelX Port Scan Indicator - Rapid TCP SYN Probing"; flags:S,12; threshold:type both, track by_src, count 10, seconds 30; classtype:attempted-recon; priority:2; metadata:severity High; sid:1000001; rev:1;)
+
+# 2. TCP SYN Flood Indicators
+alert tcp any any -> $HOME_NET any (msg:"SentinelX TCP SYN Flood Indicator - High Volume SYN Burst"; flags:S,12; threshold:type threshold, track by_dst, count 50, seconds 10; classtype:attempted-dos; priority:1; metadata:severity Critical; sid:1000002; rev:1;)
+
+# 3. Suspicious DNS Activity
+alert dns any any -> any 53 (msg:"SentinelX Suspicious DNS Query - High-Risk .xyz TLD"; dns.query; content:".xyz"; endswith; nocase; classtype:bad-unknown; priority:3; metadata:severity Medium; sid:1000003; rev:1;)
+alert dns any any -> any 53 (msg:"SentinelX Suspicious DNS Query - High-Risk .top TLD"; dns.query; content:".top"; endswith; nocase; classtype:bad-unknown; priority:3; metadata:severity Medium; sid:1000004; rev:1;)
+
+# 4. Brute-Force Indicators (SSH & RDP)
+alert tcp any any -> $HOME_NET 22 (msg:"SentinelX SSH Brute-Force Indicator - Repeated Connection Attempts"; flags:S,12; threshold:type both, track by_src, count 6, seconds 60; classtype:attempted-admin; priority:2; metadata:severity High; sid:1000005; rev:1;)
+alert tcp any any -> $HOME_NET 3389 (msg:"SentinelX RDP Brute-Force Indicator - Repeated Connection Attempts"; flags:S,12; threshold:type both, track by_src, count 6, seconds 60; classtype:attempted-admin; priority:2; metadata:severity High; sid:1000006; rev:1;)
+
+# 5. Suspicious HTTP Traffic (Controlled Lab Test Patterns)
+alert http any any -> $HOME_NET any (msg:"SentinelX Suspicious HTTP - Directory Traversal Probe"; http.uri; content:"../"; classtype:web-application-attack; priority:2; metadata:severity High; sid:1000007; rev:1;)
+alert http any any -> $HOME_NET any (msg:"SentinelX Suspicious HTTP - SQL Injection Test Pattern"; http.uri; content:"OR"; nocase; pcre:"/(\bunion\s+select\b|\bor\s+['\"]?1['\"]?\s*=\s*['\"]?1)/i"; classtype:web-application-attack; priority:2; metadata:severity High; sid:1000008; rev:1;)
+alert http any any -> $HOME_NET any (msg:"SentinelX Suspicious HTTP - Automated Scanner User-Agent"; http.user_agent; content:"sqlmap"; nocase; classtype:web-application-attack; priority:3; metadata:severity Medium; sid:1000009; rev:1;)
+
+# 6. ICMP Flood Indicators
+alert icmp any any -> $HOME_NET any (msg:"SentinelX ICMP Flood Indicator - Excessive Echo Requests"; itype:8; threshold:type threshold, track by_src, count 30, seconds 10; classtype:attempted-dos; priority:3; metadata:severity Medium; sid:1000010; rev:1;)
+
+# 7. Suspicious / High-Risk Port Activity
+alert tcp any any -> any 4444 (msg:"SentinelX High-Risk Port Activity - Port 4444 Reverse Shell Indicator"; flags:S,12; classtype:trojan-activity; priority:2; metadata:severity High; sid:1000011; rev:1;)
+alert tcp any any -> $HOME_NET 23 (msg:"SentinelX High-Risk Port Activity - Plaintext Telnet Connection"; flags:S,12; classtype:policy-violation; priority:3; metadata:severity Medium; sid:1000012; rev:1;)

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+*.key
+*.pem
+
+# Runtime data, logs, and databases
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/pcap_uploads/*
+!data/pcap_uploads/.gitkeep
+logs/*
+!logs/.gitkeep
+rules/*.bak
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

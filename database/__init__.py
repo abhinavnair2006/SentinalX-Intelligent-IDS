@@ -1,0 +1,1 @@
+"""SentinelX SQLite persistence layer."""
