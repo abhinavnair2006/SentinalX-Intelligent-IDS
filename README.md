@@ -262,3 +262,11 @@ Add screenshots of your running platform in `docs/screenshots/` after launching 
 ## Security & Ethical Use
 
 SentinelX is developed strictly for **authorized defensive monitoring, education, and controlled lab testing**. Do not deploy against networks without explicit ownership or written authorization.
+---
+##SCREENSHOTS
+
+![](p21.png)
+![](p22.png)
+
+
+
