@@ -267,6 +267,11 @@ SentinelX is developed strictly for **authorized defensive monitoring, education
 
 ![](p21.png)
 ![](p22.png)
+![](p23.png)
+![](p24.png)
+![](p25.png)
+![](p26.png)
+![](p27.png)
 
 
 
